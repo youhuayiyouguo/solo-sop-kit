@@ -1,0 +1,19 @@
+{
+  "name": "solo-sop",
+  "version": "1.1.0",
+  "description": "Adaptive S0-S7 V-Model SOP, anti-cheat 4-layer verification gate, and root-cause triage kit for solo developers.",
+  "skills": "./skills",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node -e \"const cmd = process.env.CLAUDE_TOOL_INPUT || ''; if (/git\\s+push/.test(cmd)) { console.error('[solo-sop] Reminder: run `solo-sop gate --stage S6` before pushing.'); }\""
+          }
+        ]
+      }
+    ]
+  }
+}

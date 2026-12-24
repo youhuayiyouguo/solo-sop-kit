@@ -1,0 +1,17 @@
+{
+  "name": "solo-sop",
+  "displayName": "SoloSOP Engineering Kit",
+  "version": "1.1.0",
+  "description": "Adaptive S0-S7 V-Model SOP, anti-cheat 4-layer verification gate, and root-cause triage kit that stops AI from producing toy code.",
+  "logo": "assets/logo.svg",
+  "homepage": "https://github.com/youhuayiyouguo/solo-sop-kit",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/youhuayiyouguo/solo-sop-kit.git"
+  },
+  "suggestedPrompts": [
+    "Analyze my requirements doc with solo-sop and generate the adaptive SDLC plan and acceptance criteria",
+    "Run the 4-layer verification gate and anti-cheat diff audit before shipping this branch",
+    "Trace this bug back to its injected SDLC stage and escaped test gate using sop-triage"
+  ]
+}

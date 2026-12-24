@@ -1,0 +1,49 @@
+{
+  "name": "solo-sop-kit",
+  "version": "1.1.0",
+  "description": "Zero-dependency Adaptive SDLC (S0-S7 V-Model), anti-cheat verification gate CLI, root-cause triage engine, self-retrospective diagnostics, and multi-host Agent Skills / Plugin kit.",
+  "type": "module",
+  "bin": {
+    "solo-sop": "./bin/solo-sop.mjs"
+  },
+  "exports": {
+    ".": "./src/index.mjs"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "skills/",
+    "rules/",
+    "assets/",
+    "plugin.json",
+    ".claude-plugin/",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "test": "node --test --test-reporter=spec tests/*.test.mjs",
+    "doctor": "node ./bin/solo-sop.mjs doctor",
+    "verify": "node ./bin/solo-sop.mjs verify"
+  },
+  "keywords": [
+    "agent-skills",
+    "sdlc",
+    "sop",
+    "v-model",
+    "verification",
+    "tdd",
+    "claude-code",
+    "antigravity",
+    "cursor",
+    "codex"
+  ],
+  "homepage": "https://github.com/youhuayiyouguo/solo-sop-kit",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/youhuayiyouguo/solo-sop-kit.git"
+  },
+  "license": "MIT"
+}
