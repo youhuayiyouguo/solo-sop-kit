@@ -93,7 +93,7 @@
 
 ```text
 solo-sop-kit/
-├── bin/solo-sop.mjs                # 统一 CLI 入口（12 子命令 + 人类/JSON 双输出）
+├── bin/solo-sop.mjs                # 统一 CLI 入口（13 子命令 + 人类/JSON 双输出）
 ├── src/
 │   ├── index.mjs                   # 统一编程 API 导出
 │   ├── utils.mjs                   # Git 状态、复合指纹、merge-base、子进程执行、参数解析
@@ -114,7 +114,8 @@ solo-sop-kit/
 ├── assets/logo.svg                 # 插件矢量图标
 ├── plugin.json                     # Antigravity 插件清单
 ├── .claude-plugin/plugin.json      # Claude Code 插件清单
-└── tests/                          # 3 套 11 项单元、对抗与真实 Git 端到端测试
+├── docs/                           # 完整使用手册（USAGE.md）与架构需求文档（ARCHITECTURE.md）
+└── tests/                          # 4 套 14 项单元、对抗与真实 Git 端到端测试
 ```
 
 ---
@@ -182,10 +183,11 @@ SoloSOP 在业务仓库中维护如下纯文本状态目录（除 `.sop/runs/` �
 ## 六、已验证测试基线与后续演进路线图
 
 ### 6.1 当前验收基线（v1.1.0）
-套件本身已通过全文件语法检查（`node --check`）、`solo-sop doctor` 自检以及 3 组 11 项全真实自动化测试（`11/11 PASS, 0 skipped`）：
+套件本身已通过全文件语法检查（`node --check`）、`solo-sop doctor` 自检、`npm pack --dry-run` 打包核验、零本机路径泄漏检查以及 4 组 14 项全真实自动化测试（`14/14 PASS, 0 skipped`）：
 - `tests/profiler-and-audit.test.mjs`（6 项）：验证中文高风险 PRD 升级、低风险裁剪、Bugfix 不可降级、否定句/非目标防误报、语义并集升级、6 类未提交作弊拦截、`sop-waiver` 豁免、以及**已提交 feature 分支作弊 + 自 Mock + 0 断言空测拦截**；
-- `tests/installer-and-doctor.test.mjs`（2 项）：验证 6 个 `SKILL.md` Frontmatter、双插件清单、6 大宿主分发、自包含 Antigravity 内置 CLI 独立执行与全局 `--link-bin` 可执行入口；
-- `tests/e2e-lifecycle.test.mjs`（全链路对抗 E2E）：在真实临时 Git 仓库中完整跑通 `init --hooks → S0 画像 → S1 占位符与 Spec Drift 拦截 → S2/S3 门禁 → S4 分支隔离 & Scope Guard 越界拦截 → record-red 正反向校验 → diff-audit 拦截作弊 → S5 新鲜验证 & 改 1 字节 Stale 拦截 & L4 UAT 签核 → S6 发版门禁 → archive 归档与基线锁 → 故意删历史 AC 触发基线报警 → S7 跨归档双维度根因溯源`。
+- `tests/installer-and-doctor.test.mjs`（3 项）：验证 6 个 `SKILL.md` Frontmatter、双插件清单、6 大宿主分发、`--target auto` 自动探测、Windows `.cmd` 生成、以及**模拟 `npx` 临时目录彻底删除后 `~/.solo-sop/runtime/` 永久命令仍正常运行**；
+- `tests/retro.test.mjs`（2 项）：验证 `.sop/metrics/events.jsonl` 聚合门禁卡点、豁免误报热点、故障逃逸阶段与强行跳过次数，并精确输出待更新目标文件；
+- `tests/e2e-lifecycle.test.mjs`（全链路对抗 E2E）：在真实临时 Git 仓库中完整跑通 `init --hooks → S0 画像 → S1 占位符与 Spec Drift 拦截 → S2/S3 门禁 → S4 分支隔离 & Scope Guard 越界拦截 → record-red 正反向校验 → diff-audit 拦截作弊 → S5 新鲜验证 & 改 1 字节 Stale 拦截 & L4 UAT 签核 → S6 发版门禁 → archive 归档与基线锁 → 故意删历史 AC 触发基线报警 → S7 跨归档双维度根因溯源 → retro 自检复盘`。
 
 ### 6.2 后续演进规划（P2 / v1.2+）
 1. **开箱即用 L3 烟测模板包**：在 `solo-sop init` 中按技术栈内置轻量 L3 模板（Web Playwright 无 Console/5xx 烟测、HTTP API 启服健康与契约烟测、CLI 黑盒退出码烟测）；
